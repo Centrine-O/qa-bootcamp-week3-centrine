@@ -36,7 +36,7 @@ LEFT JOIN order_items oi ON oi.order_id = o.id
 WHERE oi.id IS NULL;
 
 -- Stretch: An order's total equals the sum of quantity x unit price across its items.
--- Result: broken, order 57's total (477.90) doesn't match the sum of its items.
+-- Result: broken, order 57's total is 477.90 but its items add up to 467.90 (10.00 too high).
 -- Only checks orders that have items; orders with none are covered by Rule 5.
 SELECT o.id,
        o.total,
