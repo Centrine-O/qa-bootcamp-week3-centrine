@@ -34,3 +34,14 @@ SELECT o.id, o.status
 FROM orders o
 LEFT JOIN order_items oi ON oi.order_id = o.id
 WHERE oi.id IS NULL;
+
+-- Stretch: An order's total equals the sum of quantity x unit price across its items.
+-- Result: broken, order 57's total (477.90) doesn't match the sum of its items.
+-- Only checks orders that have items; orders with none are covered by Rule 5.
+SELECT o.id,
+       o.total,
+       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS items_total
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.id
+GROUP BY o.id, o.total
+HAVING ABS(o.total - SUM(oi.quantity * oi.unit_price)) > 0.01;
