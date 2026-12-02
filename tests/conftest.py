@@ -15,3 +15,20 @@ def cart():
 
     # Cleanup: runs after the test, even if it failed
     requests.delete(f"{API_URL}/carts/{cart_id}", timeout=10)
+
+
+import sqlite3
+from pathlib import Path
+
+DB_PATH = Path(__file__).parent.parent / "data" / "shop.db"
+
+
+@pytest.fixture
+def db():
+    # Setup: open shop.db read-only, so no test can change the data
+    connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+
+    yield connection
+
+    # Cleanup: always close the connection, even if the test failed
+    connection.close()
