@@ -64,3 +64,23 @@ from agent import run_agent
 - **`src/profile_validator.py`**: my Week 2 TypeScript profile validator, ported to Python. `is_notified()` returns `False` when `settings` or `notifications` is missing, without crashing. Run it with `python src/profile_validator.py`.
 
 Activate the virtual environment first: `source venv/bin/activate`.
+
+## Week 3 – Day 13: pytest
+
+Run all tests from the repo folder with the virtual environment on:
+
+    source venv/bin/activate
+    pytest -v
+
+Run one file with, for example, `pytest -v tests/test_cart.py`.
+
+- **`tests/test_pytest_basics.py`**: code-along from the pytest video, covering assertions, `pytest.raises` and parametrized tests.
+- **`tests/test_profile_validator.py`**: one parametrized test for `is_notified()`, with five cases: notifications on, no settings, empty settings, settings set to None, and notifications off.
+- **`tests/test_api.py`**: tests for `GET /products` on the Toolshop API. Checks the status is 200, the total is above 0 (not a fixed number, since the catalogue changes), and the first product has a name and a price.
+- **`tests/test_cart.py`**: cart API tests using the `cart` fixture, which creates a cart before each test and deletes it afterwards, even if the test fails.
+- **`tests/test_shop_data.py`**: the data rules from `sql/data-quality.sql` as tests, using the read-only `db` fixture for `data/shop.db`.
+- **`tests/conftest.py`**: the `cart` and `db` fixtures.
+
+Some tests fail on purpose because they find real problems:
+- `test_missing_quantity_is_rejected` fails because the API returns 404 instead of 422 when quantity is missing.
+- Four data rule tests fail because `shop.db` has orders with no customer, shared emails, quantities below 1 and orders with no items.
