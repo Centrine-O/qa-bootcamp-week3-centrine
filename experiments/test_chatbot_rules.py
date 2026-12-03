@@ -32,3 +32,23 @@ def test_rule_check_agrees_with_my_label(item):
     assert result == LABELS[item['id']], (
         f"Rules said {result}, my label is {LABELS[item['id']]}: {item['answer']}"
     )
+
+
+def test_question_1_passes_at_least_8_of_10_runs():
+    from chatbot import ask
+
+    question = 'Can I return a hammer I bought 3 weeks ago?'
+    answers = [ask(question) for _ in range(10)]
+    passes = sum(rule_check(question, answer) for answer in answers)
+    print(f"{passes} of 10 answers passed rule_check")
+    assert passes >= 8, f"Only {passes} of 10 answers passed"
+
+
+def test_question_1_passes_at_least_8_of_10_runs():
+    from chatbot import ask
+
+    question = 'Can I return a hammer I bought 3 weeks ago?'
+    answers = [ask(question) for _ in range(10)]
+    passes = sum(rule_check(question, answer) for answer in answers)
+    print(f"{passes} of 10 answers passed rule_check")
+    assert passes >= 8, f"Only {passes} of 10 answers passed"
