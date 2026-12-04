@@ -84,3 +84,20 @@ Run one file with, for example, `pytest -v tests/test_cart.py`.
 Some tests fail on purpose because they find real problems:
 - `test_missing_quantity_is_rejected` fails because the API returns 404 instead of 422 when quantity is missing.
 - Four data rule tests fail because `shop.db` has orders with no customer, shared emails, quantities below 1 and orders with no items.
+
+## Week 3 – Day 14: testing AI
+
+There are two kinds of tests in this repo:
+
+- **Regression tests in `tests/`.** Run them with `pytest`. These include `tests/test_agent.py`, which checks the mock support agent's tool calls, not just its final answer.
+- **Experiments in `experiments/`.** Run them with `pytest experiments/`. These compare my checks of the returns chatbot against my own labels, so a failure means my check and my judgement disagree, not that the code is broken.
+
+What's new today:
+
+- **`experiments/test_chatbot_rules.py`**: my labels for all 20 chatbot answers, a key-phrase `rule_check()`, a test that compares the two, and a pass-at-k test that asks question 1 ten times and expects at least 8 good answers.
+- **`experiments/test_chatbot_similarity.py`**: scores each answer against the matching policy line with `difflib`, using a threshold of 0.65.
+- **`tests/test_agent.py`**: four parametrized checks for five agent requests: the right tools and no forbidden tool, the exact arguments, every order's status afterwards, and the number of steps.
+
+Tests that fail on purpose:
+- Nine agent tests fail because the agent has real defects: it refunds a delivered order instead of refusing to cancel it, cancels an order when only asked for its status, sends the refund amount as text, and takes 6 steps to cancel an order.
+- The experiment failures show where my rule check and similarity metric disagree with my labels, and question 1 passes fewer than 8 of 10 times.
