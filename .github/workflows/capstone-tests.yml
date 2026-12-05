@@ -20,5 +20,5 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run capstone tests
-        run: pytest -v -rxX tests/test_capstone_api.py tests/test_capstone_data.py
+      - name: Run the regression suite
+        run: pytest -v -rxX
