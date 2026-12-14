@@ -50,7 +50,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+A full run should end with `34 passed, 19 xfailed` (see Day 15 below for the expected failures). Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
 
 ```python
 from chatbot import ask, all_answers
