@@ -101,3 +101,32 @@ What's new today:
 Tests that fail on purpose:
 - Nine agent tests fail because the agent has real defects: it refunds a delivered order instead of refusing to cancel it, cancels an order when only asked for its status, sends the refund amount as text, and takes 6 steps to cancel an order.
 - The experiment failures show where my rule check and similarity metric disagree with my labels, and question 1 passes fewer than 8 of 10 times.
+
+## Week 3 – Day 15: Capstone and an honest suite
+
+### How to run the tests
+
+    source venv/bin/activate
+    pytest -rx                # regression tests in tests/, with the reason for every expected failure
+    pytest experiments/       # Thursday's chatbot experiments, kept out of the regression suite
+
+Expected result: **34 passed, 19 xfailed, 0 failed.**
+
+### Capstone test files
+
+- **`tests/test_capstone_api.py`**: Toolshop API cart quantities, based on the API docs. A zero or negative quantity must be rejected with 422 and leave the cart empty, and updating a quantity must change the stored quantity, with a response that matches the docs.
+- **`tests/test_capstone_data.py`**: my data integrity rules for `shop.db` (read-only). Every order's total must equal the sum of its items, and every order item must have a quantity above zero and point to an order and a product that exist.
+
+The other files in `tests/` are described in the Day 13 and Day 14 sections above.
+
+### Tests expected to fail (strict xfail)
+
+Every failing test is a known defect in the thing being tested, not a mistake in the test, so each is marked `xfail(strict=True)` with a reason naming the defect:
+
+- **API:** a zero, negative or missing quantity returns 404 instead of the documented 422. The update quantity response is `{"result": "item added or updated"}`, but the docs say `{"success": true}`.
+- **Database:** order 57's total is 10.00 more than its items, orders 1, 24 and 48 have no matching customer, 2 emails are shared, 4 order items have quantities below 1, and orders 11 and 36 have no items.
+- **Agent:** it refunds delivered order 2002 instead of refusing to cancel it, cancels order 1003 when asked for its status, sends the refund amount as text, and uses more steps than needed.
+
+`strict=True` means that if a marked test starts passing, pytest reports it as a failure instead of a quiet pass, which is useful because it tells us the defect may have been fixed and the marker needs removing, so a fixed defect never goes unnoticed.
+
+The earlier sections above say some tests "fail on purpose". Those tests are now marked as strict expected failures.

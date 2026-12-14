@@ -1,3 +1,4 @@
+import pytest
 import requests
 
 from conftest import API_URL
@@ -25,6 +26,7 @@ def test_adding_a_product_works(cart):
     assert added[0]["quantity"] == 2
 
 
+@pytest.mark.xfail(strict=True, reason="Known defect: POST /carts/{id} without quantity returns 404 instead of 422. Found on Day 13; the same request with quantity returns 200")
 def test_missing_quantity_is_rejected(cart):
     print(f"Cart id: {cart}")
     product_id = first_product_id()
